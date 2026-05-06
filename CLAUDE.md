@@ -5,6 +5,18 @@ Automated browser tests for **system.bizakerp.com** (Angular SPA ERP).
 ## Read first
 Before writing any new spec, read **[docs/patterns.md](docs/patterns.md)**. It encodes every verified pattern (host-aware nav, click-driven flows, save-outcome assertion, persistence verification, selector cheat-sheet, recipe for adding new feature tests). The shortcuts in this CLAUDE.md are summaries — patterns.md has the why.
 
+## Adding tests for a new feature module
+When the user asks to implement automated tests for any feature (sales invoice, customer, vendor, item, employee, etc.), the **`feature-test`** skill at [`.claude/skills/feature-test/SKILL.md`](.claude/skills/feature-test/SKILL.md) is the canonical recipe. It encodes:
+
+- the only input you need from the user (the list URL path),
+- the exploration loop that discovers selectors / required fields / save-button label,
+- the four-spec template (list + view, update round-trip, create round-trip),
+- when to add a helper vs reuse an existing one,
+- the iteration loop on validation errors,
+- the cleanup + docs update at the end.
+
+Follow it without asking the user about required fields, dropdown order, or button labels — discover them yourself per the skill's §3.
+
 ## ⚠️ Tenant status — TEST TENANT
 The credentials in `.env` (`ashokneupane87@gmail.com`) belong to a **dedicated test tenant**. The owner has explicitly authorized destructive operations (create / update / delete) on every entity. Tests MAY click Save / Submit / Delete and modify any record — this tenant *is* the staging environment.
 
